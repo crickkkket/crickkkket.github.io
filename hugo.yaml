@@ -1,0 +1,96 @@
+baseURL: "https://crickkkket.github.io/"
+title: "crickkkket's Notes"
+theme: "PaperMod"
+
+# 语言与中文统计支持
+defaultContentLanguage: "zh"
+hasCJKLanguage: true
+enableRobotsTXT: true
+enableEmoji: true
+
+pagination:
+  pagerSize: 10
+
+# 输出 JSON 以支持 PaperMod 本地全文搜索
+outputs:
+  home:
+    - HTML
+    - RSS
+    - JSON
+
+# 顶部导航栏
+menu:
+  main:
+    - identifier: archives
+      name: 归档
+      url: /archives/
+      weight: 10
+    - identifier: tags
+      name: 标签
+      url: /tags/
+      weight: 20
+    - identifier: search
+      name: 搜索
+      url: /search/
+      weight: 30
+
+params:
+  env: production
+  description: "个人学习笔记、手推方程与物理仿真优化记录"
+  author: "crickkkket"
+
+  # 外观与阅读体验（auto 跟随系统深色/浅色，右上角可手动切换）
+  defaultTheme: auto
+  ShowReadingTime: true
+  ShowWordCount: true
+  ShowPostNavLinks: true
+  ShowBreadCrumbs: true
+  ShowCodeCopyButtons: true
+  ShowToc: true
+  TocOpen: true
+
+  # 默认全站开启 KaTeX 公式渲染（单篇文章可在 front matter 写 math: false 关闭）
+  math: true
+
+  # 首页欢迎卡片（随时改这里的 Title 和 Content）
+  homeInfoParams:
+    Title: "Hi, I'm crickkkket"
+    Content: >
+      记录学习、工程实践与手推方程的地方。主要关注物理仿真、数值优化与图形学相关内容。
+
+  socialIcons:
+    - name: github
+      url: "https://github.com/crickkkket"
+
+  # 搜索配置（适配中英文关键词）
+  fuseOpts:
+    isCaseSensitive: false
+    shouldSort: true
+    location: 0
+    distance: 1000
+    threshold: 0.4
+    minMatchCharLength: 1
+    limit: 10
+    keys: ["title", "permalink", "summary", "content"]
+
+markup:
+  goldmark:
+    renderer:
+      # 允许在 Markdown 中写 <video> 等 HTML 标签（方便放仿真演示视频）
+      unsafe: true
+    extensions:
+      # 原样透传 LaTeX 公式，避免 Markdown 破坏下划线 _、反斜杠 \\ 等符号
+      passthrough:
+        enable: true
+        delimiters:
+          block:
+            - ["$$", "$$"]
+            - ["\\[", "\\]"]
+          inline:
+            - ["$", "$"]
+            - ["\\(", "\\)"]
+  highlight:
+    # 使用 PaperMod 内置 Chroma 样式
+    noClasses: false
+    guessSyntax: true
+    lineNos: false

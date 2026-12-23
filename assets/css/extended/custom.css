@@ -1,0 +1,14 @@
+/* 长公式在窄屏下自动横向滚动，避免撑破页面布局 */
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.45em 0;
+}
+
+/* 方便在仿真笔记里嵌入 MP4/WebM 视频演示 */
+.post-content video {
+  max-width: 100%;
+  border-radius: var(--radius);
+  display: block;
+  margin: 1rem auto;
+}
